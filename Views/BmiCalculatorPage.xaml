@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodel="clr-namespace:gokcemaui.ViewModels"
+             x:DataType="viewmodel:BmiCalculatorViewModel"
+             x:Class="gokcemaui.Views.BmiCalculatorPage"
+             Title="VKİ Hesaplama">
+
+    <ContentPage.BindingContext>
+        <viewmodel:BmiCalculatorViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20" VerticalOptions="Center">
+
+            <Label Text="Vücut Kitle İndeksi" FontSize="28" HorizontalOptions="Center" Margin="0,0,0,30" />
+
+            <Label Text="Kilonuz (kg):" />
+            <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                <Slider Minimum="30"
+                        Maximum="200"
+                        Value="{Binding Weight}"
+                        HorizontalOptions="FillAndExpand" />
+                <Label Text="{Binding Weight, StringFormat='{0:F0} kg'}" 
+                       WidthRequest="60" 
+                       VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <Label Text="Boyunuz (cm):" />
+            <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                <Slider Minimum="100"
+                        Maximum="250"
+                        Value="{Binding Height}"
+                        HorizontalOptions="FillAndExpand" />
+                <Label Text="{Binding Height, StringFormat='{0:F0} cm'}" 
+                       WidthRequest="60" 
+                       VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <Frame Padding="20" Margin="0,30,0,0" BorderColor="LightGray" CornerRadius="10">
+                <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Label Text="VKİ Değeriniz:"
+                           FontSize="18"
+                           HorizontalOptions="Center" />
+                    
+                    <Label Text="{Binding Bmi, StringFormat='{0:F2}'}"
+                           FontSize="40"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center" />
+                    
+                    <Label Text="{Binding BmiResult}"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           TextColor="{Binding BmiResultColor}" />
+                </VerticalStackLayout>
+            </Frame>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

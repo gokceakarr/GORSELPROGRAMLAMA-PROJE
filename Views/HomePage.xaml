@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodel="clr-namespace:gokcemaui.ViewModels"
+             x:DataType="viewmodel:HomePageViewModel"
+             x:Class="gokcemaui.Views.HomePage"
+             Title="Ana Sayfa">
+    
+    <ContentPage.BindingContext>
+        <viewmodel:HomePageViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="25" VerticalOptions="Center">
+
+            <Label Text="Bartın Üniversitesi Bilgisayar Mühendisliği"
+                   SemanticProperties.HeadingLevel="Level1"
+                   FontSize="32"
+                   HorizontalOptions="Center" />
+
+            <!-- Profil Resmi -->
+            <Frame CornerRadius="100" 
+                   HeightRequest="200" 
+                   WidthRequest="200" 
+                   HorizontalOptions="Center" 
+                   IsClippedToBounds="True"
+                   Padding="0"
+                   BorderColor="Gray">
+                <Image Source="profile.png"
+                       Aspect="AspectFill"
+                       HeightRequest="200"
+                       WidthRequest="200"
+                       SemanticProperties.Description="Öğrenci profil fotoğrafı" />
+            </Frame>
+            
+            <!-- Öğrenci Bilgileri -->
+            <VerticalStackLayout HorizontalOptions="Center" Spacing="10">
+                <Label Text="Nur Gökçe Teke"
+                       SemanticProperties.HeadingLevel="Level2"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center" />
+                <Label Text="23010310068"
+                       FontSize="18"
+                       HorizontalOptions="Center" />
+            </VerticalStackLayout>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

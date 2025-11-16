@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodel="clr-namespace:gokcemaui.ViewModels"
+             x:DataType="viewmodel:CreditCalculatorViewModel"
+             x:Class="gokcemaui.Views.CreditCalculatorPage"
+             Title="Kredi Hesaplama">
+    
+    <ContentPage.BindingContext>
+        <viewmodel:CreditCalculatorViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <Label Text="Kredi Hesaplama" FontSize="28" HorizontalOptions="Center" Margin="0,0,0,20" />
+
+            <!-- Kredi Türü -->
+            <Label Text="Kredi Türü:" />
+            <Picker Title="Kredi türü seçin"
+                    ItemsSource="{Binding CreditTypes}"
+                    SelectedItem="{Binding SelectedCreditType}" />
+
+            <!-- Kredi Tutarı -->
+            <Label Text="Kredi Tutarı (₺):" />
+            <Entry Placeholder="Örn: 50000"
+                   Text="{Binding Amount}"
+                   Keyboard="Numeric" />
+
+            <!-- Faiz Oranı -->
+            <Label Text="Yıllık Faiz Oranı (%):" />
+            <Entry Placeholder="Örn: 1.99"
+                   Text="{Binding InterestRate}"
+                   Keyboard="Numeric" />
+
+            <!-- Vade -->
+            <Label Text="Vade (Ay):" />
+            <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                <Slider Minimum="12"
+                        Maximum="120"
+                        Value="{Binding Term}"
+                        HorizontalOptions="FillAndExpand" />
+                <Label Text="{Binding Term, StringFormat='{0:F0} Ay'}" 
+                       WidthRequest="60"
+                       VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <!-- Hesapla Butonu -->
+            <Button Text="Hesapla"
+                    Command="{Binding CalculateCommand}"
+                    HorizontalOptions="FillAndExpand"
+                    Margin="0,20,0,0" />
+
+            <!-- Sonuç -->
+            <Frame Padding="15" Margin="0,15,0,0" BorderColor="LightGray" CornerRadius="10" 
+                   IsVisible="{Binding HasResult}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Hesaplama Sonucu" FontSize="18" FontAttributes="Bold" />
+                    <Label Text="{Binding MonthlyPayment, StringFormat='Aylık Taksit: {0:C2} ₺'}" />
+                    <Label Text="{Binding TotalPayment, StringFormat='Toplam Geri Ödeme: {0:C2} ₺'}" />
+                    <Label Text="{Binding TotalInterest, StringFormat='Toplam Faiz: {0:C2} ₺'}" />
+                </VerticalStackLayout>
+            </Frame>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
